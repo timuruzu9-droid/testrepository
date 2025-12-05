@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Анкета на курси програмування</title>
+
+   <style>
+      /* Загальний стиль 2025 */
+      body {
+         font-family: "Segoe UI", Roboto, sans-serif;
+         margin: 0;
+         padding: 0;
+         background: linear-gradient(135deg, #e3f2ff, #ffffff 40%, #d9e8ff);
+         display: flex;
+         justify-content: center;
+         padding: 40px 10px;
+      }
+
+      form {
+         width: 100%;
+         max-width: 780px;
+         padding: 30px;
+         border-radius: 22px;
+         background: rgba(255, 255, 255, 0.6);
+         backdrop-filter: blur(20px);
+         box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      }
+
+      h1 {
+         text-align: center;
+         margin-bottom: 25px;
+         font-size: 28px;
+         color: #2c3e50;
+         font-weight: 600;
+      }
+
+      fieldset {
+         margin-bottom: 25px;
+         border: none;
+         padding: 18px 22px;
+         border-radius: 16px;
+         background: rgba(255, 255, 255, 0.4);
+         backdrop-filter: blur(12px);
+         box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+      }
+
+      legend {
+         font-size: 18px;
+         font-weight: 600;
+         padding: 0 6px;
+         color: #1f2d3d;
+      }
+
+      label {
+         display: block;
+         margin: 12px 0 6px;
+         font-weight: 500;
+      }
+
+      input, select, textarea {
+         width: 100%;
+         padding: 12px 14px;
+         border: 1px solid #cbd6e2;
+         border-radius: 12px;
+         font-size: 15px;
+         background: rgba(255, 255, 255, 0.75);
+         transition: 0.25s;
+      }
+
+      input:focus, select:focus, textarea:focus {
+         border-color: #4c8fff;
+         box-shadow: 0 0 10px rgba(76,143,255,0.3);
+         outline: none;
+         background: white;
+      }
+
+      /* checkbox & radio */
+      input[type="checkbox"],
+      input[type="radio"] {
+         width: auto;
+         transform: scale(1.2);
+         margin-right: 8px;
+      }
+
+      textarea {
+         min-height: 90px;
+         resize: vertical;
+      }
+
+      /* кнопки */
+      button {
+         padding: 12px 22px;
+         font-size: 16px;
+         border: none;
+         border-radius: 14px;
+         cursor: pointer;
+         transition: 0.25s;
+      }
+
+      button[type="submit"] {
+         background: #4c8fff;
+         color: white;
+         font-weight: 600;
+      }
+
+      button[type="submit"]:hover {
+         background: #3a78e6;
+      }
+
+      button[type="reset"] {
+         background: rgba(0,0,0,0.05);
+         font-weight: 500;
+      }
+
+      button[type="reset"]:hover {
+         background: rgba(0,0,0,0.12);
+      }
+
+   </style>
+</head>
+
+<body>
+
+<h1>Анкета на вступ на курси програмування</h1>
+
+<form action="https://httpbin.org/post" method="POST" enctype="multipart/form-data">
+
+   <!-- ПІБ -->
+   <fieldset>
+      <legend>ПІБ</legend>
+
+      <label for="surname">Прізвище</label>
+      <input type="text" id="surname" name="surname" required placeholder="Введіть прізвище">
+
+      <label for="name">Ім’я</label>
+      <input type="text" id="name" name="name" required placeholder="Введіть ім’я">
+
+      <label for="patronymic">По батькові</label>
+      <input type="text" id="patronymic" name="patronymic" required placeholder="Введіть по батькові">
+   </fieldset>
+
+
+   <!-- Email -->
+   <fieldset>
+      <legend>Email</legend>
+      <label for="email">Ваш email</label>
+      <input type="email" id="email" name="email" required placeholder="example@gmail.com">
+   </fieldset>
+
+
+   <!-- Телефон -->
+   <fieldset>
+      <legend>Номер телефону</legend>
+      <label for="phone">Телефон</label>
+      <input type="tel" id="phone" name="phone"
+             placeholder="+380XXXXXXXXX"
+             pattern="\+380[0-9]{9}"
+             required>
+   </fieldset>
+
+
+   <!-- Дата народження -->
+   <fieldset>
+      <legend>Дата народження</legend>
+      <label for="birth">Оберіть дату</label>
+      <input type="date" id="birth" name="birth" required>
+   </fieldset>
+
+
+   <!-- Пароль -->
+   <fieldset>
+      <legend>Пароль</legend>
+
+      <label for="pass1">Введіть пароль:</label>
+      <input type="password" id="pass1" name="pass1" required minlength="6">
+
+      <label for="pass2">Підтвердіть пароль:</label>
+      <input type="password" id="pass2" name="pass2" required minlength="6">
+   </fieldset>
+
+
+   <!-- Рівень знань -->
+   <fieldset>
+      <legend>Рівень знань програмування</legend>
+
+      <label><input type="radio" name="level" value="new" required> Новачок</label>
+      <label><input type="radio" name="level" value="middle"> Середній</label>
+      <label><input type="radio" name="level" value="pro"> Просунутий</label>
+   </fieldset>
+
+
+   <!-- Мови -->
+   <fieldset>
+      <legend>Які мови програмування ви вивчали</legend>
+
+      <label><input type="checkbox" name="langs" value="html"> HTML</label>
+      <label><input type="checkbox" name="langs" value="css"> CSS</label>
+      <label><input type="checkbox" name="langs" value="js"> JavaScript</label>
+      <label><input type="checkbox" name="langs" value="python"> Python</label>
+   </fieldset>
+
+
+   <!-- Курс -->
+   <fieldset>
+      <legend>Курс, на який хочете записатись</legend>
+
+      <label for="course">Оберіть курс</label>
+      <select id="course" name="course" required>
+         <option value="">Оберіть...</option>
+         <option value="frontend">Front-end</option>
+         <option value="backend">Back-end</option>
+         <option value="fullstack">Full-stack</option>
+         <option value="python">Python</option>
+      </select>
+   </fieldset>
+
+
+   <!-- Фото -->
+   <fieldset>
+      <legend>Завантаження фото</legend>
+      <label for="photo">Ваше фото</label>
+      <input type="file" id="photo" name="photo">
+   </fieldset>
+
+
+   <!-- Range -->
+   <fieldset>
+      <legend>Готовність навчатися онлайн</legend>
+      <label for="rating">Оцініть (0–10)</label>
+      <input type="range" id="rating" name="rating" min="0" max="10">
+   </fieldset>
+
+
+   <!-- Коментар -->
+   <fieldset>
+      <legend>Коментар</legend>
+      <label for="comment">Ваші побажання</label>
+      <textarea id="comment" name="comment" placeholder="Ваші коментарі..."></textarea>
+   </fieldset>
+
+   <input type="hidden" name="hiddenInfo" value="submittedForm">
+
+   <button type="submit">Надіслати заявку</button>
+   <button type="reset">Очистити</button>
+
+</form>
+
+</body>
+</html>
